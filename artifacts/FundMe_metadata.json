@@ -7,6 +7,30 @@
 		"abi": [
 			{
 				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "funder",
+						"type": "address"
+					}
+				],
+				"name": "addressToAmountFunded",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountFunded",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
 				"name": "fund",
 				"outputs": [],
 				"stateMutability": "payable",
@@ -16,42 +40,16 @@
 				"inputs": [
 					{
 						"internalType": "uint256",
-						"name": "ethAmount",
-						"type": "uint256"
-					}
-				],
-				"name": "getConvertedPrice",
-				"outputs": [
-					{
-						"internalType": "uint256",
 						"name": "",
 						"type": "uint256"
 					}
 				],
-				"stateMutability": "view",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "getPrice",
+				"name": "funders",
 				"outputs": [
 					{
-						"internalType": "uint256",
+						"internalType": "address",
 						"name": "",
-						"type": "uint256"
-					}
-				],
-				"stateMutability": "view",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "getVersion",
-				"outputs": [
-					{
-						"internalType": "uint256",
-						"name": "",
-						"type": "uint256"
+						"type": "address"
 					}
 				],
 				"stateMutability": "view",
@@ -68,6 +66,26 @@
 					}
 				],
 				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "withdraw",
+				"outputs": [],
+				"stateMutability": "nonpayable",
 				"type": "function"
 			}
 		],
@@ -123,11 +141,19 @@
 			]
 		},
 		"FundMe.sol": {
-			"keccak256": "0x852fdd3d6e390bddbbbb238c5546ce6e98aef40c51d01bc959f7df4957d986da",
+			"keccak256": "0x15bcbbde29e67d7ff7c2d9d2d7fef9549ca599157159b387d311d658d179003d",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://2eb56ca27f4d7e023a13b085554f45bcf550b82a88d74a847fbbfa2098d638b0",
-				"dweb:/ipfs/QmeWHvSQiKGjDdzLVFZB7U6kHqUgsADGPmufZE8TKJHC78"
+				"bzz-raw://a854e577a5ed4b7337745638f43c291ac493793a0720253722d1bc83fd71f312",
+				"dweb:/ipfs/QmckV39gmdjjwBzsdbFuCnPYMtjEZdP2bi9wWdmQ7rm2yj"
+			]
+		},
+		"PriceConverter.sol": {
+			"keccak256": "0x4962f816c27dee8ac46c4bfabec81812721bc1e1a378b5399c3d9e48fe7e3101",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://dbb83088e0a201d850ddd988fa680504d2c95a6e42667b55511abcaf10b53040",
+				"dweb:/ipfs/QmcHKozjbJZAzXYjp5r6p7Q7seHhdXKG4AfQ9zRbfwvunZ"
 			]
 		}
 	},

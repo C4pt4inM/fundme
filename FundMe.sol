@@ -5,36 +5,58 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
 
-import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV2V3Interface.sol";
+// import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV2V3Interface.sol";
+import {PriceConverter} from "./PriceConverter.sol";
 
 contract FundMe {
+    using PriceConverter for uint256;
 
     uint256 public minUsd = 5e18;
+    
+    address[] public funders;
+    mapping(address funder => uint256 amountFunded) public addressToAmountFunded;
+    
+    address public owner;
 
+    constructor() {
+        owner = msg.sender;
+    }
     function fund() public payable { 
         // allow users to send money
         // set minimum amount of USD 
-        require(getConvertedPrice(msg.value) >= minUsd, "ETH value is not enough"); // 1e18 =  1ETH becaause by default we pay with wei  not ETH directly
+        require(msg.value.getConvertedPrice() >= minUsd, "ETH value is not enough"); // 1e18 =  1ETH becaause by default we pay with wei  not ETH directly
+        funders.push(msg.sender);
+        addressToAmountFunded[msg.sender] += msg.value;
+    }
+
+    function withdraw() public onlyOwner{
+        for(uint256 funderIndex = 0; funderIndex < funders.length; funderIndex++) {
+            address funder = funders[funderIndex];
+            addressToAmountFunded[funder] = 0;
+            // payable(funder).transfer(address(this).balance);
+        }
+        funders = new address[](0); // reset the array to empty 
+
+        // transfer
+        // payable(msg.sender).transfer(address(this).balance);
+        // send
+        // bool sendSuccess =  payable(msg.sender).send(address(this).balance);
+        // require(sendSuccess, "Send failed");
+        // call   
+        (bool callSuccess,) = payable(msg.sender).call{value: address(this).balance}("");
+        require(callSuccess, "call failed!");
 
     }
 
-    function getPrice() public view returns(uint256) {
-        // address 0x694AA1769357215DE4FAC081bf1f309aDC325306
-        // ABI 
-        AggregatorV3Interface priceFeed = AggregatorV3Interface(0x694AA1769357215DE4FAC081bf1f309aDC325306);
-        (,int256 price,,,) = priceFeed.latestRoundData();
-        return uint256(price * 1e10);
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Sender is not the owner!");
+        _; 
+        /*
+        _; this is to tell that, do above first and then do the rest of the function.. if it was on first line. . 
+        then it would run the function first and then run the modifier
+        */
     }
-    function getConvertedPrice (uint256 ethAmount) public view returns (uint256){
-        uint256 ethPrice = getPrice();
-        uint256 ehtAmountInUsd =  (ethPrice * ethAmount ) / 1e18;
-        
-        return  ehtAmountInUsd;
-    }
-    // function withDraw() public{}
-    function getVersion() public view returns (uint256){
 
-    }
 }
 
 

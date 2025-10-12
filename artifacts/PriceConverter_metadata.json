@@ -57,11 +57,11 @@
 			]
 		},
 		"PriceConverter.sol": {
-			"keccak256": "0x4962f816c27dee8ac46c4bfabec81812721bc1e1a378b5399c3d9e48fe7e3101",
+			"keccak256": "0x99fd0555ca9e5fc746f10a89fa28e7fbfdb33c063defbc479f93584ee13e04a9",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://dbb83088e0a201d850ddd988fa680504d2c95a6e42667b55511abcaf10b53040",
-				"dweb:/ipfs/QmcHKozjbJZAzXYjp5r6p7Q7seHhdXKG4AfQ9zRbfwvunZ"
+				"bzz-raw://9ec9a438d47eabab18e5002978cf4125e100b3961f76f96f41b538d1b1d59e98",
+				"dweb:/ipfs/Qmdbdo7F8EeQCFuj8ZnzDCARzHSzY1Kof5G7MsnUiAbJ2Z"
 			]
 		}
 	},

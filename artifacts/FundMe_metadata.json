@@ -11,6 +11,23 @@
 				"type": "constructor"
 			},
 			{
+				"stateMutability": "payable",
+				"type": "fallback"
+			},
+			{
+				"inputs": [],
+				"name": "MINIMUM_USD",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [
 					{
 						"internalType": "address",
@@ -57,20 +74,7 @@
 			},
 			{
 				"inputs": [],
-				"name": "minUsd",
-				"outputs": [
-					{
-						"internalType": "uint256",
-						"name": "",
-						"type": "uint256"
-					}
-				],
-				"stateMutability": "view",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "owner",
+				"name": "i_owner",
 				"outputs": [
 					{
 						"internalType": "address",
@@ -87,6 +91,10 @@
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
 			}
 		],
 		"devdoc": {
@@ -102,7 +110,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"FundMe.sol": "FundMe"
+			"contracts/FundMe.sol": "FundMe"
 		},
 		"evmVersion": "prague",
 		"libraries": {},
@@ -140,20 +148,20 @@
 				"dweb:/ipfs/QmaG6vz6W6iEUBsbHSBob5mdcitYxWjoygxREHpsJHfWrS"
 			]
 		},
-		"FundMe.sol": {
-			"keccak256": "0x15bcbbde29e67d7ff7c2d9d2d7fef9549ca599157159b387d311d658d179003d",
+		"contracts/FundMe.sol": {
+			"keccak256": "0xa8f35befab4f429ca24a045046f065e2c14e94e07f2b1ca23c4bf7e7e2fc0867",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://a854e577a5ed4b7337745638f43c291ac493793a0720253722d1bc83fd71f312",
-				"dweb:/ipfs/QmckV39gmdjjwBzsdbFuCnPYMtjEZdP2bi9wWdmQ7rm2yj"
+				"bzz-raw://57eb072a8ece804289c55242680abf8e3d9cc50cfa29f1c38f9515bc6d99f15d",
+				"dweb:/ipfs/QmWPuYkCrXCvnZ272TpBNmw1hL8K99XJuY738V4UZHVrEQ"
 			]
 		},
-		"PriceConverter.sol": {
-			"keccak256": "0x4962f816c27dee8ac46c4bfabec81812721bc1e1a378b5399c3d9e48fe7e3101",
+		"contracts/PriceConverter.sol": {
+			"keccak256": "0x99fd0555ca9e5fc746f10a89fa28e7fbfdb33c063defbc479f93584ee13e04a9",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://dbb83088e0a201d850ddd988fa680504d2c95a6e42667b55511abcaf10b53040",
-				"dweb:/ipfs/QmcHKozjbJZAzXYjp5r6p7Q7seHhdXKG4AfQ9zRbfwvunZ"
+				"bzz-raw://9ec9a438d47eabab18e5002978cf4125e100b3961f76f96f41b538d1b1d59e98",
+				"dweb:/ipfs/Qmdbdo7F8EeQCFuj8ZnzDCARzHSzY1Kof5G7MsnUiAbJ2Z"
 			]
 		}
 	},
